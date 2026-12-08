@@ -4,3 +4,11 @@ server:
 spring:
   application:
     name: llm-gateway
+
+gateway:
+  provider:
+    ollama:
+      base-url: http://localhost:11434
+      model: llama3.2
+      connect-timeout: 2s
+      read-timeout: 30s

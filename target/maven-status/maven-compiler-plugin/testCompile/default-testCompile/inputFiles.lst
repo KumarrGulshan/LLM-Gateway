@@ -1,1 +1,6 @@
+/home/gulshan/LLM gateway/src/test/java/com/gateway/client/AlwaysFailsProvider.java
+/home/gulshan/LLM gateway/src/test/java/com/gateway/client/AlwaysSucceedsProvider.java
 /home/gulshan/LLM gateway/src/test/java/com/gateway/client/MockLlmProviderTest.java
+/home/gulshan/LLM gateway/src/test/java/com/gateway/client/OllamaProviderTest.java
+/home/gulshan/LLM gateway/src/test/java/com/gateway/client/ProviderRouterTest.java
+/home/gulshan/LLM gateway/src/test/java/com/gateway/controller/ChatControllerTest.java

@@ -1,1 +1,6 @@
+com/gateway/client/AlwaysSucceedsProvider.class
+com/gateway/client/OllamaProviderTest.class
+com/gateway/controller/ChatControllerTest.class
+com/gateway/client/AlwaysFailsProvider.class
 com/gateway/client/MockLlmProviderTest.class
+com/gateway/client/ProviderRouterTest.class

@@ -2,9 +2,11 @@ package com.gateway.client;
 
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
+@Order(2)
 public class MockLlmProvider implements LlmProvider {
 
     @Override
