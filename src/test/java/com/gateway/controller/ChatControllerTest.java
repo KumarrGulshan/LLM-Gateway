@@ -1,5 +1,6 @@
 package com.gateway.controller;
 
+import com.gateway.cache.ResponseCache;
 import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
@@ -9,6 +10,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -23,6 +26,9 @@ class ChatControllerTest {
 
     @MockBean
     private ProviderRouter providerRouter;
+
+    @MockBean
+    private ResponseCache responseCache;
 
     @Test
     void testMissingPromptReturns400() throws Exception {
@@ -44,6 +50,7 @@ class ChatControllerTest {
 
     @Test
     void testValidPromptReturns200() throws Exception {
+        when(responseCache.get(any())).thenReturn(Optional.empty());
         when(providerRouter.call(any(ChatRequest.class)))
                 .thenReturn(new ChatResponse("id", "mock", "gpt-4", "reply", 1, 1, 2));
 

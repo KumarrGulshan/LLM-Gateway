@@ -6,6 +6,9 @@ spring:
     name: llm-gateway
 
 gateway:
+  cache:
+    max-size: 1000
+    expire-minutes: 10
   provider:
     ollama:
       base-url: http://localhost:11434

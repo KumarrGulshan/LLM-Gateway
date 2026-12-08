@@ -8,6 +8,7 @@ com/gateway/client/OllamaProvider$OllamaResponse$Choice.class
 com/gateway/GatewayApplication.class
 com/gateway/client/FlakyMockLlmProvider.class
 com/gateway/client/OllamaProvider$OllamaResponse$ResponseMessage.class
+com/gateway/cache/ResponseCache.class
 com/gateway/client/MockLlmProvider.class
 com/gateway/model/dto/ChatResponse.class
 com/gateway/model/dto/ChatRequest.class
