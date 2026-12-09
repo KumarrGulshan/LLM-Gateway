@@ -185,7 +185,10 @@ curl -X POST http://localhost:8080/chat \
 curl -X GET http://localhost:8080/usage/summary
 ```
 
-### 5. Run Automated Tests and Evaluations
+### 5. Verify the Gateway
+Run `./scripts/check.sh` to verify the gateway.
+
+### 6. Run Automated Tests and Evaluations
 Run unit and integration tests:
 ```bash
 mvn test
