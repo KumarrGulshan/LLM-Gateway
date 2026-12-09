@@ -6,5 +6,10 @@
 /home/gulshan/LLM gateway/src/main/java/com/gateway/client/OllamaProvider.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/client/ProviderRouter.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/controller/ChatController.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/controller/UsageController.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/model/dto/ChatRequest.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/model/dto/ChatResponse.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/model/dto/UsageSummaryResponse.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/model/entity/UsageRecord.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/repository/UsageRecordRepository.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/service/PricingService.java

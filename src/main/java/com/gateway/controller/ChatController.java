@@ -4,6 +4,9 @@ import com.gateway.cache.ResponseCache;
 import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
+import com.gateway.model.entity.UsageRecord;
+import com.gateway.repository.UsageRecordRepository;
+import com.gateway.service.PricingService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,9 +16,11 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Optional;
 
@@ -27,24 +32,58 @@ public class ChatController {
 
     private final ProviderRouter providerRouter;
     private final ResponseCache responseCache;
+    private final UsageRecordRepository usageRecordRepository;
+    private final PricingService pricingService;
 
-    public ChatController(ProviderRouter providerRouter, ResponseCache responseCache) {
+    public ChatController(ProviderRouter providerRouter,
+                          ResponseCache responseCache,
+                          UsageRecordRepository usageRecordRepository,
+                          PricingService pricingService) {
         this.providerRouter = providerRouter;
         this.responseCache = responseCache;
+        this.usageRecordRepository = usageRecordRepository;
+        this.pricingService = pricingService;
     }
 
     @PostMapping
-    public ResponseEntity<ChatResponse> handleChat(@Valid @RequestBody ChatRequest request) {
+    public ResponseEntity<ChatResponse> handleChat(
+            @RequestHeader(value = "X-User-Id", defaultValue = "anonymous") String userId,
+            @Valid @RequestBody ChatRequest request
+    ) {
+        long startTime = System.currentTimeMillis();
         String cacheKey = request.prompt().trim().toLowerCase();
         Optional<ChatResponse> cachedResponse = responseCache.get(cacheKey);
+
+        ChatResponse response;
+        boolean cacheHit;
         if (cachedResponse.isPresent()) {
             logger.info("Cache HIT");
-            return ResponseEntity.ok(cachedResponse.get());
+            cacheHit = true;
+            response = cachedResponse.get();
+        } else {
+            logger.info("Cache MISS");
+            cacheHit = false;
+            response = providerRouter.call(request);
+            responseCache.put(cacheKey, response);
         }
 
-        logger.info("Cache MISS");
-        ChatResponse response = providerRouter.call(request);
-        responseCache.put(cacheKey, response);
+        long latencyMs = System.currentTimeMillis() - startTime;
+        double cost = cacheHit ? 0.0 : pricingService.calculateCost(response.model(), response.promptTokens(), response.completionTokens());
+
+        UsageRecord record = new UsageRecord(
+                LocalDateTime.now(),
+                userId,
+                response.provider(),
+                response.model(),
+                response.promptTokens(),
+                response.completionTokens(),
+                response.totalTokens(),
+                latencyMs,
+                cacheHit,
+                cost
+        );
+        usageRecordRepository.save(record);
+
         return ResponseEntity.ok(response);
     }
 

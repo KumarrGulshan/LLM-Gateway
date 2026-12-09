@@ -45,6 +45,16 @@ class ChatControllerCacheTest {
         public ResponseCache responseCache() {
             return new ResponseCache(1000, 10);
         }
+
+        @Bean
+        public com.gateway.repository.UsageRecordRepository usageRecordRepository() {
+            return org.mockito.Mockito.mock(com.gateway.repository.UsageRecordRepository.class);
+        }
+
+        @Bean
+        public com.gateway.service.PricingService pricingService() {
+            return new com.gateway.service.PricingService();
+        }
     }
 
     public static class CountingStubProvider implements LlmProvider {

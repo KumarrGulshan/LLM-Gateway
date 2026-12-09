@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+gateway:
+  cache:
+    max-size: 1000
+    expire-minutes: 10
+  pricing:
+    models:
+      gpt-4:
+        prompt: 0.03
+        completion: 0.06
+      gpt-3.5-turbo:
+        prompt: 0.0015
+        completion: 0.002
+      mock:
+        prompt: 0.0
+        completion: 0.0
+      ollama:
+        prompt: 0.0
+        completion: 0.0
+  provider:
+    ollama:
+      base-url: http://localhost:11434
+      model: llama3.2
+      connect-timeout: 2s
+      read-timeout: 30s

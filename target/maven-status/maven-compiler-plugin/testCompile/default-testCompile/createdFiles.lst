@@ -2,9 +2,12 @@ com/gateway/controller/ChatControllerCacheTest$CountingStubProvider.class
 com/gateway/client/AlwaysSucceedsProvider.class
 com/gateway/client/OllamaProviderTest.class
 com/gateway/controller/ChatControllerCacheTest.class
+com/gateway/client/ProviderRouterTest.class
+com/gateway/controller/UsageSummaryIntegrationTest$IntegrationStubProvider.class
+com/gateway/controller/ChatControllerTest.class
+com/gateway/controller/ChatControllerCacheTest$TestConfig.class
 com/gateway/client/AlwaysFailsProvider.class
 com/gateway/client/MockLlmProviderTest.class
-com/gateway/client/ProviderRouterTest.class
-com/gateway/controller/ChatControllerTest.class
+com/gateway/controller/UsageSummaryIntegrationTest.class
 com/gateway/cache/ResponseCacheTest.class
-com/gateway/controller/ChatControllerCacheTest$TestConfig.class
+com/gateway/controller/UsageSummaryIntegrationTest$TestConfig.class

@@ -4,6 +4,8 @@ import com.gateway.cache.ResponseCache;
 import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
+import com.gateway.repository.UsageRecordRepository;
+import com.gateway.service.PricingService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -29,6 +31,12 @@ class ChatControllerTest {
 
     @MockBean
     private ResponseCache responseCache;
+
+    @MockBean
+    private UsageRecordRepository usageRecordRepository;
+
+    @MockBean
+    private PricingService pricingService;
 
     @Test
     void testMissingPromptReturns400() throws Exception {
