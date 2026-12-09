@@ -17,6 +17,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -130,8 +131,48 @@ class UsageSummaryIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalRequests").value(2))
                 .andExpect(jsonPath("$.cacheHitRate").value(0.5))
-                .andExpect(jsonPath("$.totalTokens").value(50))
+                .andExpect(jsonPath("$.totalTokens").value(25))
+                .andExpect(jsonPath("$.tokensSaved").value(25))
                 .andExpect(jsonPath("$.totalCost").exists())
-                .andExpect(jsonPath("$.averageLatency").exists());
+                .andExpect(jsonPath("$.avgLatencyMissMs").exists())
+                .andExpect(jsonPath("$.avgLatencyHitMs").exists());
+    }
+
+    @Test
+    void testCacheSavingsAccurateWithSpecificMissAndHit() throws Exception {
+        UsageRecord missRecord = new UsageRecord(
+            LocalDateTime.now(),
+            "alice",
+            "stub-provider",
+            "gpt-4",
+            20,
+            20,
+            40,
+            13000,
+            false,
+            0.05
+        );
+        UsageRecord hitRecord = new UsageRecord(
+            LocalDateTime.now(),
+            "alice",
+            "stub-provider",
+            "gpt-4",
+            20,
+            20,
+            40,
+            1,
+            true,
+            0.0
+        );
+        usageRecordRepository.saveAll(List.of(missRecord, hitRecord));
+
+        mockMvc.perform(get("/usage/summary"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalRequests").value(2))
+                .andExpect(jsonPath("$.cacheHitRate").value(0.5))
+                .andExpect(jsonPath("$.totalTokens").value(40))
+                .andExpect(jsonPath("$.tokensSaved").value(40))
+                .andExpect(jsonPath("$.avgLatencyMissMs").value(13000.0))
+                .andExpect(jsonPath("$.avgLatencyHitMs").value(1.0));
     }
 }

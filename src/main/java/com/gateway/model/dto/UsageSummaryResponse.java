@@ -5,5 +5,7 @@ public record UsageSummaryResponse(
     double cacheHitRate,
     long totalTokens,
     double totalCost,
-    double averageLatency
+    long tokensSaved,
+    double avgLatencyMissMs,
+    double avgLatencyHitMs
 ) {}

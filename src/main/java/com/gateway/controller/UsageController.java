@@ -25,21 +25,25 @@ public class UsageController {
         List<UsageRecord> records = usageRecordRepository.findAll();
         long totalRequests = records.size();
         if (totalRequests == 0) {
-            return ResponseEntity.ok(new UsageSummaryResponse(0, 0.0, 0, 0.0, 0.0));
+            return ResponseEntity.ok(new UsageSummaryResponse(0, 0.0, 0, 0.0, 0, 0.0, 0.0));
         }
 
         long cacheHits = records.stream().filter(UsageRecord::isCacheHit).count();
         double cacheHitRate = (double) cacheHits / totalRequests;
-        long totalTokens = records.stream().mapToLong(UsageRecord::getTotalTokens).sum();
+        long totalTokens = records.stream().filter(r -> !r.isCacheHit()).mapToLong(UsageRecord::getTotalTokens).sum();
+        long tokensSaved = records.stream().filter(UsageRecord::isCacheHit).mapToLong(UsageRecord::getTotalTokens).sum();
         double totalCost = records.stream().mapToDouble(UsageRecord::getEstimatedCost).sum();
-        double averageLatency = records.stream().mapToLong(UsageRecord::getLatencyMs).average().orElse(0.0);
+        double avgLatencyMissMs = records.stream().filter(r -> !r.isCacheHit()).mapToLong(UsageRecord::getLatencyMs).average().orElse(0.0);
+        double avgLatencyHitMs = records.stream().filter(UsageRecord::isCacheHit).mapToLong(UsageRecord::getLatencyMs).average().orElse(0.0);
 
         UsageSummaryResponse response = new UsageSummaryResponse(
                 totalRequests,
                 cacheHitRate,
                 totalTokens,
                 totalCost,
-                averageLatency
+                tokensSaved,
+                avgLatencyMissMs,
+                avgLatencyHitMs
         );
 
         return ResponseEntity.ok(response);
