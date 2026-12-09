@@ -4,8 +4,10 @@ com/gateway/client/OllamaProviderTest.class
 com/gateway/controller/ChatControllerCacheTest.class
 com/gateway/client/ProviderRouterTest.class
 com/gateway/controller/UsageSummaryIntegrationTest$IntegrationStubProvider.class
+com/gateway/ratelimit/RateLimiterTest.class
 com/gateway/controller/ChatControllerTest.class
 com/gateway/controller/ChatControllerCacheTest$TestConfig.class
+com/gateway/ratelimit/RateLimiterTest$TestableClock.class
 com/gateway/client/AlwaysFailsProvider.class
 com/gateway/client/MockLlmProviderTest.class
 com/gateway/controller/UsageSummaryIntegrationTest.class

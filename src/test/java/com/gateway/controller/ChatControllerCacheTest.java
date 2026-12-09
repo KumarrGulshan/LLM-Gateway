@@ -5,6 +5,7 @@ import com.gateway.client.LlmProvider;
 import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
+import com.gateway.ratelimit.RateLimiter;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -13,6 +14,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Clock;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -44,6 +46,11 @@ class ChatControllerCacheTest {
         @Bean
         public ResponseCache responseCache() {
             return new ResponseCache(1000, 10);
+        }
+
+        @Bean
+        public RateLimiter rateLimiter() {
+            return new RateLimiter(Clock.systemUTC(), 10, 60);
         }
 
         @Bean

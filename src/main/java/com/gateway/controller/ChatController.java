@@ -5,6 +5,8 @@ import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
 import com.gateway.model.entity.UsageRecord;
+import com.gateway.ratelimit.RateLimitResult;
+import com.gateway.ratelimit.RateLimiter;
 import com.gateway.repository.UsageRecordRepository;
 import com.gateway.service.PricingService;
 import jakarta.validation.Valid;
@@ -34,22 +36,33 @@ public class ChatController {
     private final ResponseCache responseCache;
     private final UsageRecordRepository usageRecordRepository;
     private final PricingService pricingService;
+    private final RateLimiter rateLimiter;
 
     public ChatController(ProviderRouter providerRouter,
                           ResponseCache responseCache,
                           UsageRecordRepository usageRecordRepository,
-                          PricingService pricingService) {
+                          PricingService pricingService,
+                          RateLimiter rateLimiter) {
         this.providerRouter = providerRouter;
         this.responseCache = responseCache;
         this.usageRecordRepository = usageRecordRepository;
         this.pricingService = pricingService;
+        this.rateLimiter = rateLimiter;
     }
 
     @PostMapping
-    public ResponseEntity<ChatResponse> handleChat(
+    public ResponseEntity<Object> handleChat(
             @RequestHeader(value = "X-User-Id", defaultValue = "anonymous") String userId,
             @Valid @RequestBody ChatRequest request
     ) {
+        RateLimitResult rateLimitResult = rateLimiter.check(userId);
+        if (!rateLimitResult.isAllowed()) {
+            logger.warn("Rate limit exceeded for user: {}", userId);
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                    .header("Retry-After", String.valueOf(rateLimitResult.getRetryAfterSeconds()))
+                    .body(Map.of("error", "rate limit exceeded"));
+        }
+
         long startTime = System.currentTimeMillis();
         String cacheKey = request.prompt().trim().toLowerCase();
         Optional<ChatResponse> cachedResponse = responseCache.get(cacheKey);

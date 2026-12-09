@@ -11,5 +11,7 @@
 /home/gulshan/LLM gateway/src/main/java/com/gateway/model/dto/ChatResponse.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/model/dto/UsageSummaryResponse.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/model/entity/UsageRecord.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/ratelimit/RateLimitResult.java
+/home/gulshan/LLM gateway/src/main/java/com/gateway/ratelimit/RateLimiter.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/repository/UsageRecordRepository.java
 /home/gulshan/LLM gateway/src/main/java/com/gateway/service/PricingService.java

@@ -7,3 +7,4 @@
 /home/gulshan/LLM gateway/src/test/java/com/gateway/controller/ChatControllerCacheTest.java
 /home/gulshan/LLM gateway/src/test/java/com/gateway/controller/ChatControllerTest.java
 /home/gulshan/LLM gateway/src/test/java/com/gateway/controller/UsageSummaryIntegrationTest.java
+/home/gulshan/LLM gateway/src/test/java/com/gateway/ratelimit/RateLimiterTest.java

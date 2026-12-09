@@ -13,6 +13,9 @@ gateway:
   cache:
     max-size: 1000
     expire-minutes: 10
+  ratelimit:
+    max-requests: 10
+    window-seconds: 60
   pricing:
     models:
       gpt-4:

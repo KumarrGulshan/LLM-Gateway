@@ -4,8 +4,11 @@ import com.gateway.cache.ResponseCache;
 import com.gateway.client.ProviderRouter;
 import com.gateway.model.dto.ChatRequest;
 import com.gateway.model.dto.ChatResponse;
+import com.gateway.ratelimit.RateLimitResult;
+import com.gateway.ratelimit.RateLimiter;
 import com.gateway.repository.UsageRecordRepository;
 import com.gateway.service.PricingService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -38,6 +41,14 @@ class ChatControllerTest {
     @MockBean
     private PricingService pricingService;
 
+    @MockBean
+    private RateLimiter rateLimiter;
+
+    @BeforeEach
+    void setUp() {
+        when(rateLimiter.check(any())).thenReturn(new RateLimitResult(true, 0));
+    }
+
     @Test
     void testMissingPromptReturns400() throws Exception {
         mockMvc.perform(post("/chat")
@@ -67,5 +78,17 @@ class ChatControllerTest {
                 .content("{\"prompt\":\"hello\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").value("reply"));
+    }
+
+    @Test
+    void testRateLimitExceededReturns429() throws Exception {
+        when(rateLimiter.check(any())).thenReturn(new RateLimitResult(false, 30));
+
+        mockMvc.perform(post("/chat")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"prompt\":\"hello\"}"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("Retry-After", "30"))
+                .andExpect(jsonPath("$.error").value("rate limit exceeded"));
     }
 }
