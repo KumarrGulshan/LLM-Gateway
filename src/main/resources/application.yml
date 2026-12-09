@@ -21,7 +21,7 @@ gateway:
     max-size: 1000
     expire-minutes: 10
   ratelimit:
-    max-requests: 3
+    max-requests: 10
     window-seconds: 60
   pricing:
     models:
