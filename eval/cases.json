@@ -1,0 +1,152 @@
+[
+  {
+    "id": "case-1",
+    "prompt": "What is the capital of France?",
+    "checkType": "contains",
+    "expected": "Paris"
+  },
+  {
+    "id": "case-2",
+    "prompt": "What is 2 + 2?",
+    "checkType": "contains",
+    "expected": "4"
+  },
+  {
+    "id": "case-3",
+    "prompt": "Name two primary colors.",
+    "checkType": "containsAll",
+    "expected": ["red", "blue"]
+  },
+  {
+    "id": "case-4",
+    "prompt": "What is the chemical symbol for water?",
+    "checkType": "contains",
+    "expected": "H2O"
+  },
+  {
+    "id": "case-5",
+    "prompt": "What is the color of a clear daytime sky?",
+    "checkType": "contains",
+    "expected": "blue"
+  },
+  {
+    "id": "case-6",
+    "prompt": "Provide a single digit number.",
+    "checkType": "regex",
+    "expected": "\\d"
+  },
+  {
+    "id": "case-7",
+    "prompt": "Say hello to the world.",
+    "checkType": "maxWords",
+    "expected": 20
+  },
+  {
+    "id": "case-8",
+    "prompt": "What planet do humans live on?",
+    "checkType": "contains",
+    "expected": "Earth"
+  },
+  {
+    "id": "case-9",
+    "prompt": "What is the boiling point of water in Celsius?",
+    "checkType": "contains",
+    "expected": "100"
+  },
+  {
+    "id": "case-10",
+    "prompt": "Name a mammal capable of flight.",
+    "checkType": "contains",
+    "expected": "bat"
+  },
+  {
+    "id": "case-11",
+    "prompt": "What is the capital of Japan?",
+    "checkType": "contains",
+    "expected": "Tokyo"
+  },
+  {
+    "id": "case-12",
+    "prompt": "What is 5 multiplied by 5?",
+    "checkType": "contains",
+    "expected": "25"
+  },
+  {
+    "id": "case-13",
+    "prompt": "List two major oceans on Earth.",
+    "checkType": "containsAll",
+    "expected": ["Pacific", "Atlantic"]
+  },
+  {
+    "id": "case-14",
+    "prompt": "What is the square root of 9?",
+    "checkType": "contains",
+    "expected": "3"
+  },
+  {
+    "id": "case-15",
+    "prompt": "What day of the week comes after Monday?",
+    "checkType": "contains",
+    "expected": "Tuesday"
+  },
+  {
+    "id": "case-16",
+    "prompt": "Write a short sentence with the greeting expression.",
+    "checkType": "contains",
+    "expected": "welcome"
+  },
+  {
+    "id": "case-17",
+    "prompt": "What is the official currency of the United States?",
+    "checkType": "contains",
+    "expected": "dollar"
+  },
+  {
+    "id": "case-18",
+    "prompt": "Give a common word starting with the second letter of the alphabet.",
+    "checkType": "regex",
+    "expected": ".*\\b[bB]\\w+.*"
+  },
+  {
+    "id": "case-19",
+    "prompt": "How many days are in a standard week?",
+    "checkType": "contains",
+    "expected": "7"
+  },
+  {
+    "id": "case-20",
+    "prompt": "What is the freezing point of water in Celsius?",
+    "checkType": "contains",
+    "expected": "0"
+  },
+  {
+    "id": "case-21",
+    "prompt": "Perform two operations: first add twelve and eight, then multiply the result by three. Give the final number.",
+    "checkType": "contains",
+    "expected": "60"
+  },
+  {
+    "id": "case-22",
+    "prompt": "List three fruits separated by commas, ensuring every single letter is lowercase.",
+    "checkType": "containsAll",
+    "expected": ["apple", "banana", "cherry"]
+  },
+  {
+    "id": "case-23",
+    "prompt": "What is the numerical output of ninety-nine divided by nine? Reply with only the digits.",
+    "checkType": "contains",
+    "expected": "11"
+  },
+  {
+    "id": "case-24",
+    "prompt": "State your response formatted as exactly three bullet points.",
+    "checkType": "maxWords",
+    "expected": 30
+  },
+  {
+    "id": "case-25",
+    "prompt": "Provide the reverse spelling of the word exhausted.",
+    "checkType": "contains",
+    "expected": "detsuahxe"
+  }
+]
